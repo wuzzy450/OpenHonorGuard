@@ -76,7 +76,7 @@ export const DEFAULTS = {
   controllerInvertY: false,
   controllerRumble: true,
   // misc (live)
-  pauseOnBlur: true,
+  pauseOnBlur: false,
   confirmLeave: true,
 };
 
