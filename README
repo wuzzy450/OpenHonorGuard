@@ -24,6 +24,11 @@ HOW TO PLAY
      - ZIP archives of the discs
      - an already-installed game folder
      - optional: the official 1.1 patch and CD music files
+
+   RECOMMENDED: the two .zip (CUE/BIN) rips of Disc 1 and Disc 2, plus
+   the 1.1 patch (khg_v11.exe, or the zip it came in). That way all the
+   music works: the Disc 2 zip carries the game's CD-audio music, which
+   an .iso cannot hold, and the original Disc 1 lacks the 1.1 patch.
 3. Wait for the one-time install. It unpacks the discs, applies the 1.1
    patch, converts the cutscenes and saves everything in browser storage.
 4. Play. Next time, the game starts straight away.
