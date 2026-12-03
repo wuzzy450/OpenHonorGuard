@@ -28,11 +28,11 @@ HOW TO PLAY
    RECOMMENDED: the two .zip (CUE/BIN) rips of Disc 1 and Disc 2, plus
    the 1.1 patch (khg_v11.exe, or the zip it came in). That way all the
    music works: the Disc 2 zip carries the game's CD-audio music, which
-   an .iso cannot hold, and the original Disc 1 lacks the 1.1 patch.
+   an .iso cannot hold. The Disc 1 .iso already includes the 1.1 patch,
+   but the Disc 1 .zip does not, so add the patch with the zips.
 3. Wait for the one-time install. It unpacks the discs, applies the 1.1
-   patch (if you added it, or if your Disc 1 is the MicroProse Classics
-   pressing that includes it), converts the cutscenes and saves
-   everything in browser storage.
+   patch (from the Disc 1 .iso, or the patch file you added), converts
+   the cutscenes and saves everything in browser storage.
 4. Play. Next time, the game starts straight away.
 
 Controls: mouse + keyboard, or a controller (Xbox, PlayStation or
@@ -57,7 +57,7 @@ WHAT YOU GET
 ------------
 - The real game: the original 1998 game code running on a modern
   WebAssembly build of Unreal Engine 1.
-- Patch 1.1 applied automatically when you add it (or your disc has it).
+- Patch 1.1 applied automatically (from the Disc 1 .iso, or the patch file you add).
 - KHG Restored included: brings back cut content such as the Chalnoth
   beast and the cut rocket types.
 - All 35 cutscenes, and the CD music from a Disc 2 zip or CUE/BIN rip
