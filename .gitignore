@@ -1,0 +1,28 @@
+# Never commit game data or anything made from it.
+*.u
+!web/app/mod/KHGRestored.u
+*.utx
+*.unr
+*.uax
+*.umx
+*.usa
+*.avi
+*.mp4
+*.iso
+*.bin
+*.cue
+*.cab
+*.zip
+web/app/movies/
+web/app/shot-*.png
+web/app/screenshot-*.png
+*.log
+
+# Build output and local tooling
+web/build/
+web/tools/node_modules/
+web/tools/package-lock.json
+__pycache__/
+
+# No Markdown in this repo
+*.md

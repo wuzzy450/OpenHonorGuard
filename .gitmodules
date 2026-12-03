@@ -1,0 +1,3 @@
+[submodule "web/vendor/ue1"]
+	path = web/vendor/ue1
+	url = https://github.com/fgsfdsfgs/UE1.git

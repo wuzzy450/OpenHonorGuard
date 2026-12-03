@@ -1,0 +1,13 @@
+[Public]
+Object=(Name=KHGRestored.RestoredDeathMatch,Class=Class,MetaClass=KlingonGameInfo)
+Object=(Name=KHGRestored.RestoredTeamGame,Class=Class,MetaClass=KlingonGameInfo)
+Object=(Name=KHGRestored.RestoredCoopGame,Class=Class,MetaClass=KlingonGameInfo)
+
+[RestoredDeathMatch]
+ClassCaption="Deathmatch"
+
+[RestoredTeamGame]
+ClassCaption="Team Play"
+
+[RestoredCoopGame]
+ClassCaption="Cooperative Play"

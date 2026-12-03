@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klingon Honor Guard — web</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: #0b0b0d; color: #d8d3c8;
+                 font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+    #shell { position: fixed; inset: 0; display: grid; place-items: center; }
+    #canvas { background: #000; display: none; outline: none; }
+    #gear { position: fixed; top: 10px; right: 10px; z-index: 30; margin: 0; width: 34px; height: 34px;
+            padding: 0; font-size: 18px; line-height: 1; opacity: .35; }
+    #gear:hover { opacity: 1; }
+    #fps { position: fixed; top: 10px; left: 10px; z-index: 30; display: none; pointer-events: none;
+           font-size: 12px; color: #c9a227; background: #000a; padding: 2px 6px; border-radius: 3px; }
+    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40;
+             pointer-events: none; opacity: 0; transition: opacity .3s; background: #000c;
+             border: 1px solid #3a362d; padding: .4rem .8rem; border-radius: 3px; font-size: 12px; }
+    #settings { position: fixed; inset: 0; z-index: 50; background: #050507ee; display: none;
+                flex-direction: column; align-items: center; padding: 1.5rem 16px; overflow: auto; box-sizing: border-box; }
+    #settings > * { width: 100%; max-width: 40rem; }
+    #settings h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #8a7a4a;
+                   margin: 1.2rem 0 .3rem; border-bottom: 1px solid #24221d; padding-bottom: .2rem; }
+    .set-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .3rem 0; }
+    .set-row small { display: block; color: #6f6a60; font-size: 11px; }
+    .set-row select, .set-row input { accent-color: #c9a227; }
+    .set-row select { font: inherit; background: #1b1a17; color: #e6e0d2; border: 1px solid #3a362d; padding: .2rem; }
+    .set-slider { display: flex; align-items: center; gap: .5rem; }
+    .set-slider output { min-width: 3.2rem; text-align: right; color: #c9a227; }
+    .set-keys { font-size: 12px; }
+    .set-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; align-items: center; }
+    .set-foot button { margin: .5rem 0 0; }
+    .set-restart { flex: 1 1 100%; display: flex; gap: .75rem; align-items: center; color: #c9a227; }
+    #panel { max-width: 46rem; padding: 2rem; }
+    h1 { font-size: 1.1rem; letter-spacing: .14em; text-transform: uppercase; color: #c9a227; margin: 0 0 .25rem; }
+    p  { margin: .5rem 0; color: #9a948a; }
+    button { font: inherit; padding: .6rem 1rem; margin: .75rem .5rem 0 0; cursor: pointer;
+             background: #1b1a17; color: #e6e0d2; border: 1px solid #3a362d; border-radius: 3px; }
+    button:hover:not(:disabled) { border-color: #c9a227; }
+    button:disabled { opacity: .45; cursor: default; }
+    #drop { border: 1px dashed #4a4436; border-radius: 6px; padding: 1.4rem; text-align: center; display: grid; gap: .4rem; cursor: pointer; }
+    #drop.over { border-color: #c9a227; background: #17150f; }
+    #drop strong { color: #e6e0d2; font-size: 1rem; }
+    #drop span { color: #8a847a; font-size: 12px; }
+    #drop button { justify-self: center; }
+    #picked, #summary { list-style: none; padding: 0; margin: .75rem 0 0; font-size: 12px; }
+    #picked li, #summary li { padding: .15rem 0; color: #b8b2a6; }
+    #summary li.warn { color: #d9a05a; } #summary li.ok::before { content: "✓ "; color: #7fbf6a; } #summary li.warn::before { content: "! "; }
+    .hint, .credit { font-size: 12px; color: #6f6a60; } .credit a { color: #8a7a4a; }
+    .bar { height: 6px; background: #1b1a17; border-radius: 3px; overflow: hidden; margin-top: 1rem; }
+    #barfill { height: 100%; width: 0; background: #c9a227; transition: width .2s; }
+    #step { margin-top: .5rem; font-size: 12px; color: #b8b2a6; min-height: 1.5em; }
+    button.primary { border-color: #c9a227; color: #fff; background: #3a2a10; }
+    [hidden] { display: none !important; }
+    #log { margin-top: 1.25rem; max-height: 14rem; overflow: auto; white-space: pre-wrap;
+           font-size: 12px; color: #7f7a70; border-top: 1px solid #24221d; padding-top: .75rem; }
+    #log .err { color: #d9705a; }
+  </style>
+</head>
+<body>
+  <div id="shell">
+    <canvas id="canvas" tabindex="-1"></canvas>
+    <div id="panel">
+      <h1>Klingon Honor Guard</h1>
+      <p>Play your own copy in the browser. Your discs are read and installed here, in this browser's
+         private storage; nothing is uploaded.</p>
+
+      <section id="installer" hidden>
+        <div id="drop" tabindex="0" role="button" aria-label="Add disc images">
+          <strong>Drop your discs here</strong>
+          <span>Disc 1 and Disc 2 as <b>.iso</b>, <b>.zip</b> or <b>.cue/.bin</b> — any mix. Music files (Track02–08) and the 1.1 patch download welcome too.</span>
+          <button id="choose" type="button">Choose files…</button>
+          <input id="files" type="file" multiple hidden accept=".iso,.zip,.cue,.bin,.exe,.ogg,.mp3,.flac,.wav,.m4a,.opus" />
+        </div>
+        <ul id="picked"></ul>
+        <button id="install" disabled>Install</button>
+        <p class="hint"><b>Recommended:</b> the <b>.zip</b> (CUE/BIN) rips of Disc 1 and Disc 2 — the Disc 2 zip carries the game's CD-audio
+           music, which a <b>.iso</b> cannot hold — plus the 1.1 patch (<b>khg_v11.exe</b>, or the zip it came in), which the original Disc 1 lacks.</p>
+        <p class="hint">Installs the patch and the KHG Restored mod automatically, and converts every cutscene so it plays in the browser.</p>
+      </section>
+
+      <section id="progress" hidden>
+        <div class="bar"><div id="barfill"></div></div>
+        <div id="step"></div>
+      </section>
+
+      <section id="ready" hidden>
+        <ul id="summary"></ul>
+        <button id="play" class="primary">Play</button>
+        <button id="addmore">Add files / reinstall…</button>
+      </section>
+
+      <button id="pick" disabled>Select game folder…</button>
+      <button id="start" disabled>Start</button>
+      <p style="font-size:12px">Press <b>F1</b> (or the ⚙ button) any time for resolution, quality, audio and control settings.</p>
+      <p class="credit">Includes <a href="https://www.moddb.com/mods/khg-restored" target="_blank" rel="noopener">KHG Restored</a> by MarkRitchie.
+         Cutscene conversion uses <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="noopener">ffmpeg.wasm</a>.
+         Star Trek: The Next Generation – Klingon Honor Guard © MicroProse / Paramount; you need your own discs.</p>
+      <div id="log"></div>
+    </div>
+  </div>
+  <!-- Emscripten glue; defines window.KHGModule (INVOKE_RUN=0, so it does not start on load) -->
+  <script src="./dist/Unreal.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
