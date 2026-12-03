@@ -104,12 +104,18 @@ let restartPending = false;
 let panelEl = null;
 let fpsEl = null;
 
+// HDR defaults to on when the display reports HDR (real HDR output is a clear
+// win there); SDR keeps the original look. A saved choice always wins.
+function defaults() {
+  return { ...DEFAULTS, hdr: hdrDisplay() };
+}
+
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...DEFAULTS, ...JSON.parse(raw) };
+    if (raw) return { ...defaults(), ...JSON.parse(raw) };
   } catch { /* storage blocked: defaults */ }
-  return { ...DEFAULTS };
+  return defaults();
 }
 
 function save() {
@@ -483,7 +489,7 @@ function buildPanel() {
     if (act === 'close') toggleSettings(false);
     if (act === 'reload') { window.__khgLeaveOk = true; location.reload(); }
     if (act === 'reset') {
-      S = { ...DEFAULTS }; save();
+      S = defaults(); save();
       panelEl.remove(); buildPanel(); toggleSettings(true);
       if (engineRunning) { restartPending = true; updateRestartNote(); }
       applyLive();
