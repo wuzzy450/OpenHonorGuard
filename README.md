@@ -4,7 +4,7 @@ OpenHonorGuard
 [![OpenHonorGuard: Klingon Honor Guard in your browser](.github/thumbnail.png)](https://wuzzy450.github.io/OpenHonorGuard/)
 
 Play Star Trek: The Next Generation - Klingon Honor Guard (1998) in your
-web browser. No installer, no CD drive, no compatibility patches.
+web browser, using your own copy of the game.
 
     >>> Play now: https://wuzzy450.github.io/OpenHonorGuard/ <<<
 
