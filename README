@@ -30,13 +30,25 @@ HOW TO PLAY
    music works: the Disc 2 zip carries the game's CD-audio music, which
    an .iso cannot hold, and the original Disc 1 lacks the 1.1 patch.
 3. Wait for the one-time install. It unpacks the discs, applies the 1.1
-   patch, converts the cutscenes and saves everything in browser storage.
+   patch (if you added it, or if your Disc 1 is the MicroProse Classics
+   pressing that includes it), converts the cutscenes and saves
+   everything in browser storage.
 4. Play. Next time, the game starts straight away.
 
-Controls: mouse + keyboard.
-  F1   settings (resolution, anti-aliasing, texture filtering)
-  F11  fullscreen
+Controls: mouse + keyboard, or a controller (Xbox, PlayStation or
+Nintendo pad, wired or Bluetooth).
+  F1   settings (resolution, anti-aliasing, texture filtering, controls)
+  F11  fullscreen (also Alt+Enter)
   F12  screenshot
+  Esc  menu; also releases the mouse
+
+Menus work with the mouse: point at an option and click it.
+
+Controller: left stick moves, right stick looks, right trigger fires,
+left trigger alt-fires, bumpers switch weapons, A jumps, Start opens the
+menu. Text fields (player name, save names) get an on-screen keyboard.
+Button layout, sensitivity, deadzone, invert Y and rumble are in
+F1 > Controller.
 
 Saves and settings are kept in your browser.
 
@@ -45,17 +57,18 @@ WHAT YOU GET
 ------------
 - The real game: the original 1998 game code running on a modern
   WebAssembly build of Unreal Engine 1.
-- Patch 1.1 applied automatically.
+- Patch 1.1 applied automatically when you add it (or your disc has it).
 - KHG Restored included: brings back cut content such as the Chalnoth
   beast and the cut rocket types.
-- All 35 cutscenes and the CD music.
-- Up to 1080p+, 4x MSAA, 16x anisotropic filtering by default.
+- All 35 cutscenes, and the CD music from a Disc 2 zip or CUE/BIN rip
+  (or music files you add).
+- Up to 1080p+, anti-aliasing (4x MSAA where the browser allows) and
+  16x anisotropic filtering by default.
 
 
 KNOWN ISSUES
 ------------
 - Menus are small at high resolutions.
-- No gamepad support yet.
 Please report anything else on the Discord.
 
 
